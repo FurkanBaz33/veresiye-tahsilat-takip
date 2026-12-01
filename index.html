@@ -432,12 +432,18 @@
                 `;
 
                 // pointerdown/mousedown ile blur olayından önce seçimi yakala
-                item.addEventListener('pointerdown', function(e) {
+                item.addEventListener('click', function(e) {
                     e.preventDefault();
+                    e.stopPropagation();
                     inputEl.value = person.displayName;
                     listEl.style.display = 'none';
                     window.autocompleteActiveIndex = -1;
-                    document.getElementById('tutar').focus();
+                    
+                    // Dokunma olayının alttaki Kaydet butonuna sıçramasını ve iOS donmasını önler
+                    setTimeout(() => {
+                        const tutarInput = document.getElementById('tutar');
+                        if (tutarInput) tutarInput.focus();
+                    }, 80);
                 });
 
                 listEl.appendChild(item);
@@ -593,9 +599,9 @@
             const rawTutar = document.getElementById('tutar').value.trim().replace(',', '.');
             const tutar = parseFloat(rawTutar);
 
-            if (!tarih) return alert("Lütfen geçerli bir tarih seçiniz.");
-            if (!rawIsim || !rawIsim.trim()) return alert("Lütfen kişi ismini giriniz.");
-            if (isNaN(tutar) || tutar <= 0) return alert("Lütfen 0'dan büyük geçerli bir tutar giriniz.");
+            if (!tarih) { setTimeout(() => alert("Lütfen geçerli bir tarih seçiniz."), 10); return; }
+            if (!rawIsim || !rawIsim.trim()) { setTimeout(() => alert("Lütfen kişi ismini giriniz."), 10); return; }
+            if (isNaN(tutar) || tutar <= 0) { setTimeout(() => alert("Lütfen 0'dan büyük geçerli bir tutar giriniz."), 10); return; }
 
             const isim = window.resolveCanonicalName(rawIsim);
             const isimKey = window.normalizeNameKey(isim);
